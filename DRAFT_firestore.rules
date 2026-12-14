@@ -1,0 +1,238 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. GLOBAL SAFETY NET (Default-Deny Catch-All)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. HARDENED PRIMITIVE HELPERS
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isSuperAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'barikalaamri80@gmail.com';
+    }
+
+    function isAdmin() {
+      return isSuperAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // 3. VALIDATION BLUEPRINTS (Anti-Update-Gap)
+    function isValidCatalogConfig(data) {
+      return data.keys().hasAll([
+          'companyNameAr',
+          'companyNameEn',
+          'whatsappPhone',
+          'configJson',
+          'updatedByUid',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'companyNameAr',
+          'companyNameEn',
+          'whatsappPhone',
+          'configJson',
+          'updatedByUid',
+          'updatedAt'
+        ]) &&
+        data.companyNameAr is string && data.companyNameAr.size() >= 1 && data.companyNameAr.size() <= 200 &&
+        data.companyNameEn is string && data.companyNameEn.size() >= 1 && data.companyNameEn.size() <= 200 &&
+        data.whatsappPhone is string && data.whatsappPhone.size() >= 5 && data.whatsappPhone.size() <= 30 &&
+        data.whatsappPhone.matches('^[0-9+\\-\\s]+$') &&
+        data.configJson is string && data.configJson.size() >= 2 && data.configJson.size() <= 900000 &&
+        data.updatedByUid is string && data.updatedByUid.size() >= 1 && data.updatedByUid.size() <= 128 &&
+        data.updatedByUid == request.auth.uid &&
+        data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidRfqOrder(data) {
+      return data.keys().hasAll([
+          'orderRef',
+          'customerUid',
+          'customerName',
+          'customerPhone',
+          'destinationId',
+          'destinationLabel',
+          'supplyFrequency',
+          'truckType',
+          'itemsSummary',
+          'totalBags',
+          'totalTons',
+          'estimatedGoodsOmr',
+          'estimatedShippingOmr',
+          'whatsappTracking',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'orderRef',
+          'customerUid',
+          'customerName',
+          'customerPhone',
+          'destinationId',
+          'destinationLabel',
+          'supplyFrequency',
+          'truckType',
+          'itemsSummary',
+          'totalBags',
+          'totalTons',
+          'estimatedGoodsOmr',
+          'estimatedShippingOmr',
+          'whatsappTracking',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.orderRef is string && data.orderRef.size() >= 3 && data.orderRef.size() <= 64 &&
+        data.orderRef.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.customerUid is string && data.customerUid.size() >= 1 && data.customerUid.size() <= 128 &&
+        data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 200 &&
+        data.customerPhone is string && data.customerPhone.size() >= 4 && data.customerPhone.size() <= 40 &&
+        data.destinationId is string && data.destinationId.size() >= 1 && data.destinationId.size() <= 64 &&
+        data.destinationLabel is string && data.destinationLabel.size() >= 1 && data.destinationLabel.size() <= 300 &&
+        data.supplyFrequency is string && data.supplyFrequency.size() <= 32 &&
+        (data.supplyFrequency in ['once', 'biweekly', 'monthly']) &&
+        data.truckType is string && data.truckType.size() >= 1 && data.truckType.size() <= 200 &&
+        data.itemsSummary is string && data.itemsSummary.size() >= 1 && data.itemsSummary.size() <= 10000 &&
+        data.totalBags is number && data.totalBags >= 1 && data.totalBags <= 100000 &&
+        data.totalTons is number && data.totalTons >= 0.01 && data.totalTons <= 5000 &&
+        data.estimatedGoodsOmr is number && data.estimatedGoodsOmr >= 0 && data.estimatedGoodsOmr <= 10000000 &&
+        data.estimatedShippingOmr is number && data.estimatedShippingOmr >= 0 && data.estimatedShippingOmr <= 1000000 &&
+        data.whatsappTracking is bool &&
+        data.status is string && data.status.size() <= 32 &&
+        (data.status in ['pending', 'confirmed', 'dispatched', 'delivered', 'cancelled']) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidAdminMember(data) {
+      return data.keys().hasAll(['uid', 'label', 'addedByUid', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'label', 'addedByUid', 'createdAt']) &&
+        data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+        data.uid.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.label is string && data.label.size() >= 1 && data.label.size() <= 120 &&
+        data.addedByUid is string && data.addedByUid.size() >= 1 && data.addedByUid.size() <= 128 &&
+        data.addedByUid == request.auth.uid &&
+        data.createdAt is timestamp;
+    }
+
+    // 4. COLLECTION RULES
+    // 4A. Cloud Catalog Configuration (/catalog_configs/{configId})
+    match /catalog_configs/{configId} {
+      // Public visitors can read the main catalog configuration so product/logo updates appear globally
+      allow get: if isValidId(configId) && configId == 'main';
+      allow list: if false;
+
+      allow create: if isVerifiedUser() &&
+        isValidId(configId) &&
+        configId == 'main' &&
+        isValidCatalogConfig(incoming()) &&
+        isAdmin();
+
+      allow update: if isVerifiedUser() &&
+        isValidId(configId) &&
+        configId == 'main' &&
+        isValidCatalogConfig(incoming()) &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'companyNameAr',
+          'companyNameEn',
+          'whatsappPhone',
+          'configJson',
+          'updatedByUid',
+          'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+
+    // 4B. Self-Service B2B RFQ & Proforma Orders (/rfq_orders/{orderId})
+    match /rfq_orders/{orderId} {
+      allow get: if isVerifiedUser() &&
+        isValidId(orderId) &&
+        (existing().customerUid == request.auth.uid || isAdmin());
+
+      // Query Enforcer without get()/exists() inside list
+      allow list: if isVerifiedUser() &&
+        (existing().customerUid == request.auth.uid || isSuperAdmin());
+
+      allow create: if isVerifiedUser() &&
+        isValidId(orderId) &&
+        isValidRfqOrder(incoming()) &&
+        incoming().customerUid == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidId(orderId) &&
+        isValidRfqOrder(incoming()) &&
+        incoming().orderRef == existing().orderRef &&
+        incoming().customerUid == existing().customerUid &&
+        incoming().createdAt == existing().createdAt &&
+        (!(existing().status in ['delivered', 'cancelled']) || isAdmin()) && (
+          // Action 1: Admin status & fulfillment update
+          (isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'status',
+              'truckType',
+              'destinationLabel',
+              'estimatedGoodsOmr',
+              'estimatedShippingOmr',
+              'updatedAt'
+            ])) ||
+          // Action 2: Customer cancellation while order is still pending
+          (existing().customerUid == request.auth.uid &&
+            existing().status == 'pending' &&
+            incoming().status == 'cancelled' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+        );
+
+      allow delete: if isVerifiedUser() && isValidId(orderId) && isAdmin();
+    }
+
+    // 4C. Admin Access Registry (/admins/{adminUid})
+    match /admins/{adminUid} {
+      allow get: if isVerifiedUser() && isValidId(adminUid) && (request.auth.uid == adminUid || isSuperAdmin());
+      allow list: if false;
+
+      allow create: if isSuperAdmin() &&
+        isValidId(adminUid) &&
+        isValidAdminMember(incoming()) &&
+        incoming().uid == adminUid &&
+        incoming().createdAt == request.time;
+
+      allow update: if isSuperAdmin() &&
+        isValidId(adminUid) &&
+        isValidAdminMember(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().addedByUid == existing().addedByUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['label']);
+
+      allow delete: if isSuperAdmin() && isValidId(adminUid);
+    }
+  }
+}

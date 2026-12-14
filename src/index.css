@@ -1,0 +1,669 @@
+@import "tailwindcss" source("../src");
+
+@layer base {
+  :root {
+    --aegis-navy-base: #081426;
+    --aegis-navy-elevated: #102442;
+    --aegis-glass-tint: rgba(255, 255, 255, 0.08);
+    --aegis-gold-border: rgba(212, 175, 55, 0.28);
+    --aegis-gold-border-hover: rgba(212, 175, 55, 0.65);
+    --aegis-text-pure: #FFFFFF;
+    --aegis-text-body: #F8FAFC;
+    --aegis-gold-accent: #D4AF37;
+    --aegis-gold-metallic: #F5D061;
+    --aegis-emerald-accent: #10B981;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: 'Cairo', 'Tajawal', 'Plus Jakarta Sans', sans-serif;
+    background: linear-gradient(135deg, #081426 0%, #102442 100%);
+    background-color: #081426;
+    color: #F8FAFC;
+    font-weight: 500;
+    line-height: 1.65;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* ============================================================================
+ * 1. OFFICIAL CORPORATE SEAL CIRCULAR WHITE FRAME PROTECTION
+ * Guarantees 100% crisp contrast for Arabic/English calligraphy & golden seal
+ * ============================================================================ */
+.bka-logo-circle-frame {
+  background: #FFFFFF !important;
+  border: 2px solid #D4AF37 !important;
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.38) !important;
+  padding: 0 !important;
+  border-radius: 9999px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bka-logo-circle-frame > img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  transform: scale(1.07);
+  border-radius: 9999px !important;
+  display: block;
+}
+
+.bka-footer-logo-frame {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 2px solid #D4AF37 !important;
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.28) !important;
+  padding: 8px 16px !important;
+  border-radius: 12px !important;
+}
+
+/* ============================================================================
+ * 2. EXECUTIVE HIGH-CONTRAST TYPOGRAPHY & DIRECTIONAL 3D DROP SHADOWS
+ * Zero blurry ambient glow; crisp directional bottom-right shadow definition.
+ * ============================================================================ */
+.aegis-3d-heading {
+  font-family: 'Cairo', 'Tajawal', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #FFFFFF;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85), 0 1px 1px rgba(0, 0, 0, 0.95);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.aegis-3d-card-title {
+  font-family: 'Cairo', 'Tajawal', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #FFFFFF;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(0, 0, 0, 0.95);
+  unicode-bidi: plaintext;
+}
+
+.aegis-3d-body {
+  font-family: 'Cairo', 'Tajawal', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  line-height: 1.65;
+  color: #F8FAFC;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.80);
+  unicode-bidi: plaintext;
+}
+
+.aegis-gold-kicker {
+  font-family: 'Cairo', 'Tajawal', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  color: #D4AF37;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(0, 0, 0, 0.95);
+}
+
+.aegis-emerald-kicker {
+  font-family: 'Cairo', 'Tajawal', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  color: #34D399;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(0, 0, 0, 0.95);
+}
+
+.aegis-tabular {
+  font-family: 'JetBrains Mono', 'Plus Jakarta Sans', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.aegis-bidi-plain {
+  unicode-bidi: plaintext;
+}
+
+/* ============================================================================
+ * 3. CRYSTAL TRANSPARENT GLASSMORPHISM OVER ROYAL NAVY & INTERACTIVE 4K SCENES
+ * Removes opaque dark green blocks so the interactive background shines through.
+ * ============================================================================ */
+.aegis-tab9-glass,
+.catalog-shaded-surface,
+.dark-glass-surface,
+.glass {
+  background: linear-gradient(145deg, rgba(8, 20, 38, 0.36), rgba(16, 36, 66, 0.28)) !important;
+  backdrop-filter: blur(14px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+  border: 1px solid rgba(212, 175, 55, 0.30) !important;
+  box-shadow: 0 16px 36px -10px rgba(4, 10, 22, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  color: #F8FAFC !important;
+}
+
+.aegis-tab9-card,
+.dark-glass-product-card {
+  background: rgba(255, 255, 255, 0.07) !important;
+  backdrop-filter: blur(16px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(145%) !important;
+  border: 1px solid rgba(212, 175, 55, 0.26) !important;
+  box-shadow: 0 12px 30px -8px rgba(4, 10, 22, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+  color: #FFFFFF !important;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aegis-tab9-card:hover,
+.dark-glass-product-card:hover {
+  background: rgba(255, 255, 255, 0.11) !important;
+  border-color: rgba(212, 175, 55, 0.65) !important;
+  box-shadow: 0 18px 40px -10px rgba(4, 10, 22, 0.68), 0 0 18px rgba(212, 175, 55, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+  transform: translateY(-3px);
+}
+
+/* Product 3D bag physical elevation over crystal glass (zero GPU filter overhead on mobile scroll) */
+.aegis-3d-bag-drop {
+  filter: none !important;
+}
+
+/* Realistic elliptical floor shadow beneath vertical product bags (naturally feathered radial-gradient without CSS blur filter) */
+.aegis-bag-floor-shadow {
+  width: 68%;
+  height: 14px;
+  margin: -6px auto 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.72) 0%,
+    rgba(4, 10, 22, 0.42) 45%,
+    rgba(0, 0, 0, 0) 74%
+  );
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+.group:hover .aegis-bag-floor-shadow {
+  transform: scaleX(0.92) translateY(3px);
+  opacity: 0.92;
+}
+
+/* 3D Luxury Crystal Glass Product Card (8%–12% opacity + diagonal glass sheen + 3D golden rim) */
+.aegis-3d-luxury-glass-card {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, var(--aegis-card-glass-opacity, 0.10)) 0%,
+    rgba(255, 255, 255, calc(var(--aegis-card-glass-opacity, 0.10) * 0.68)) 55%,
+    rgba(16, 36, 66, calc(var(--aegis-card-glass-opacity, 0.10) * 1.15)) 100%
+  ) !important;
+  backdrop-filter: blur(var(--aegis-card-glass-blur, 12px)) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(var(--aegis-card-glass-blur, 12px)) saturate(145%) !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.42) !important;
+  box-shadow:
+    0 18px 38px -10px rgba(3, 8, 18, 0.64),
+    0 4px 14px rgba(0, 0, 0, 0.42),
+    inset 0 1px 1px rgba(255, 255, 255, 0.34),
+    inset 0 -1px 1px rgba(212, 175, 55, 0.22) !important;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.aegis-3d-luxury-glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.05) 32%,
+    rgba(255, 255, 255, 0) 58%,
+    rgba(212, 175, 55, 0.06) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.aegis-3d-luxury-glass-card:hover {
+  border-color: rgba(245, 208, 97, 0.85) !important;
+  box-shadow:
+    0 24px 48px -12px rgba(2, 6, 16, 0.78),
+    0 0 22px rgba(212, 175, 55, 0.24),
+    inset 0 1px 2px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 2px rgba(212, 175, 55, 0.38) !important;
+}
+
+/* Slow calm Ken Burns background animation */
+@keyframes aegisKenBurnsSlow {
+  0% {
+    transform: scale(1.03) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.10) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(0.8%, -0.4%, 0);
+  }
+}
+
+.aegis-ken-burns-bg {
+  animation: aegisKenBurnsSlow 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Subtle floating golden light particles */
+@keyframes aegisGoldenParticleDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.95);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(12px, -18px, 0) scale(1.15);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(-8px, -34px, 0) scale(0.9);
+    opacity: 0.18;
+  }
+}
+
+.aegis-golden-particle {
+  animation: aegisGoldenParticleDrift 9s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* Scrollbar styling */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(8, 20, 38, 0.90);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.60);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 208, 97, 0.90);
+}
+
+/* ============================================================================
+ * 4. STRICT PRINT ISOLATION (@media print ONLY uses #FFFFFF paper surface)
+ * ============================================================================ */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    color: #0F172A !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    font-size: 11pt !important;
+    text-shadow: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .aegis-tab9-glass,
+  .aegis-tab9-card,
+  .glass,
+  .catalog-shaded-surface {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1px solid #CBD5E1 !important;
+    text-shadow: none !important;
+  }
+}
+
+/* ============================================================================
+ * 5. PHOTOREALISTIC ENTERPRISE MOBILE UI (Ultra-Transparent Frosted Glass & 3D Text)
+ * ============================================================================ */
+.bka-photorealistic-mobile-shell,
+.bka-photorealistic-mobile-shell * {
+  font-family: 'Cairo', sans-serif;
+  color: #FFFFFF;
+  text-shadow: 0 1px 0 #040814, 0 2px 0 #03060f, 0 3px 8px rgba(0, 0, 0, 0.88);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================================
+ * 6. STRICT ANTI-FLICKER & GPU TILE-MEMORY SAFE GLASSMORPHISM (CLS = 0)
+ * Zero backdrop-filter on tall scrolling sections so Android Chrome never
+ * renders a milky-white backdrop sheet during rapid fling scrolling.
+ * ============================================================================ */
+html,
+body,
+#root {
+  background-color: #071A12 !important;
+}
+
+.bka-bg-layer-gpu {
+  background-color: #071A12;
+}
+
+.bka-dimension-locked-grid {
+  display: grid;
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+
+.bka-dimension-locked-card {
+  height: 100%;
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.bka-dimension-locked-image-stage {
+  position: relative;
+  width: 100%;
+  height: 184px;
+  min-height: 184px;
+  max-height: 184px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bka-dimension-locked-rotator-stage {
+  position: relative;
+  width: 100%;
+  height: 224px;
+  min-height: 224px;
+  max-height: 224px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bka-photorealistic-mobile-shell .glass-card {
+  background: linear-gradient(145deg, rgba(10, 28, 20, 0.44) 0%, rgba(6, 18, 13, 0.54) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.48);
+  border-left: 1px solid rgba(255, 255, 255, 0.36);
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.34);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.28);
+  border-radius: 22px;
+}
+
+.bka-photorealistic-mobile-shell .glass-subcard {
+  background: linear-gradient(145deg, rgba(14, 36, 26, 0.38) 0%, rgba(8, 22, 16, 0.50) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.42);
+  border-left: 1px solid rgba(255, 255, 255, 0.30);
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.28);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  border-radius: 16px;
+}
+
+.bka-photorealistic-mobile-shell .glass-btn {
+  background: linear-gradient(180deg, rgba(16, 125, 78, 0.78) 0%, rgba(11, 88, 54, 0.88) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.65);
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  border-right: 1px solid rgba(255, 255, 255, 0.20);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.45);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.bka-photorealistic-mobile-shell .glass-badge {
+  background: linear-gradient(135deg, rgba(16, 110, 75, 0.62) 0%, rgba(8, 55, 42, 0.74) 100%);
+  border: 1px solid rgba(167, 243, 208, 0.55);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+/* ============================================================================
+ * 7. EXECUTIVE PRESENTATION PALETTE FOR OWNER CONTROL PANEL (.bka-owner-theme)
+ * Inspired strictly by the two reference presentation slides:
+ * - Royal Plum / Deep Aubergine (#2E1144 / #3B1854)
+ * - Warm Ivory Cream Canvas (#FAF8F3) & Crisp White Cards (#FFFFFF)
+ * - Muted Warm Taupe-Bronze Border Accents (#A88E56 / #D6C7AA)
+ * Zero green or bright yellow backgrounds inside the Owner Control Panel.
+ * ============================================================================ */
+.bka-owner-theme {
+  background-color: #FAF8F3 !important;
+  color: #2E1144 !important;
+}
+
+.bka-owner-theme .bg-\[\#041A13\],
+.bka-owner-theme .bg-\[\#03130E\],
+.bka-owner-theme .bg-\[\#062E24\],
+.bka-owner-theme .bg-\[\#062E24\]\/55,
+.bka-owner-theme .bg-\[\#062E24\]\/80,
+.bka-owner-theme .bg-\[\#0B3D2E\],
+.bka-owner-theme .bg-\[\#041A13\]\/95,
+.bka-owner-theme .bg-\[\#041A13\]\/85,
+.bka-owner-theme .bg-\[\#041A13\]\/90 {
+  background-color: #2E1144 !important;
+  color: #FFFFFF !important;
+}
+
+.bka-owner-theme main.bg-\[\#041A13\],
+.bka-owner-theme div.flex-1.bg-\[\#041A13\] {
+  background-color: #FAF8F3 !important;
+  color: #2E1144 !important;
+}
+
+.bka-owner-theme .bg-\[\#0D1726\],
+.bka-owner-theme .bg-slate-900,
+.bka-owner-theme .bg-slate-900\/90,
+.bka-owner-theme .bg-slate-900\/95,
+.bka-owner-theme .bg-\[\#0A111D\] {
+  background-color: #FFFFFF !important;
+  color: #2E1144 !important;
+  border-color: #D6C7AA !important;
+  box-shadow: 0 8px 24px rgba(46, 17, 68, 0.07) !important;
+}
+
+.bka-owner-theme .bg-slate-950,
+.bka-owner-theme .bg-slate-800 {
+  background-color: #F4EFE6 !important;
+  color: #2E1144 !important;
+  border-color: #D6C7AA !important;
+}
+
+.bka-owner-theme .bg-emerald-950,
+.bka-owner-theme .bg-emerald-950\/50,
+.bka-owner-theme .bg-emerald-800\/90,
+.bka-owner-theme .bg-emerald-700,
+.bka-owner-theme .bg-emerald-600 {
+  background-color: #3B1854 !important;
+  color: #FFFFFF !important;
+  border-color: #A88E56 !important;
+}
+
+.bka-owner-theme .bg-amber-950\/50,
+.bka-owner-theme .bg-amber-500,
+.bka-owner-theme .bg-\[\#D4AF37\],
+.bka-owner-theme .bg-\[\#C5A059\] {
+  background-color: #3B1854 !important;
+  color: #FFFFFF !important;
+  border-color: #A88E56 !important;
+}
+
+.bka-owner-theme .text-white {
+  color: #2E1144 !important;
+}
+
+.bka-owner-theme header .text-white,
+.bka-owner-theme nav .text-white,
+.bka-owner-theme .bg-\[\#2E1144\] .text-white,
+.bka-owner-theme .bg-\[\#3B1854\] .text-white,
+.bka-owner-theme .bka-owner-plum-card .text-white,
+.bka-owner-theme button.bg-\[\#3B1854\] {
+  color: #FFFFFF !important;
+}
+
+.bka-owner-theme .text-slate-300,
+.bka-owner-theme .text-slate-400,
+.bka-owner-theme .text-emerald-100,
+.bka-owner-theme .text-emerald-100\/95,
+.bka-owner-theme .text-emerald-100\/85,
+.bka-owner-theme .text-emerald-200 {
+  color: #4A2566 !important;
+}
+
+.bka-owner-theme header .text-emerald-100,
+.bka-owner-theme nav .text-emerald-100\/85 {
+  color: #F4EFE6 !important;
+}
+
+.bka-owner-theme .text-emerald-300,
+.bka-owner-theme .text-emerald-400,
+.bka-owner-theme .text-amber-300,
+.bka-owner-theme .text-amber-200\/80,
+.bka-owner-theme .text-\[\#FBBF24\],
+.bka-owner-theme .text-\[\#F5D061\],
+.bka-owner-theme .text-\[\#D4AF37\],
+.bka-owner-theme .text-\[\#C5A059\],
+.bka-owner-theme .aegis-gold-kicker {
+  color: #8C6D32 !important;
+  text-shadow: none !important;
+}
+
+.bka-owner-theme header .text-\[\#FBBF24\],
+.bka-owner-theme header .aegis-gold-kicker,
+.bka-owner-theme nav .text-\[\#FBBF24\] {
+  color: #E6D5B8 !important;
+  text-shadow: none !important;
+}
+
+.bka-owner-theme .aegis-3d-heading,
+.bka-owner-theme .aegis-3d-card-title,
+.bka-owner-theme .aegis-3d-body {
+  color: #2E1144 !important;
+  text-shadow: none !important;
+}
+
+.bka-owner-theme header .aegis-3d-heading,
+.bka-owner-theme .bka-owner-plum-banner .aegis-3d-heading {
+  color: #FFFFFF !important;
+}
+
+.bka-owner-theme .aegis-tab9-glass,
+.bka-owner-theme .aegis-tab9-card,
+.bka-owner-theme .aegis-3d-luxury-glass-card {
+  background: #FFFFFF !important;
+  color: #2E1144 !important;
+  border: 1.5px solid #D6C7AA !important;
+  box-shadow: 0 8px 22px rgba(46, 17, 68, 0.08) !important;
+  backdrop-filter: none !important;
+}
+
+.bka-owner-theme header.aegis-tab9-glass {
+  background: linear-gradient(135deg, #240B36 0%, #3B1854 100%) !important;
+  color: #FFFFFF !important;
+  border-bottom: 2px solid #A88E56 !important;
+}
+
+/* Custom Presentation Template Classes from the 2 Reference Images */
+.bka-owner-hero-slide {
+  background: linear-gradient(115deg, #240B36 0%, #3B1854 62%, #522373 100%);
+  color: #FFFFFF;
+  border: 2px solid #A88E56;
+  border-radius: 22px;
+  box-shadow: 0 14px 34px rgba(36, 11, 54, 0.18);
+}
+
+.bka-owner-framed-quote-box {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid #C5AE7C;
+  outline: 1px solid rgba(197, 174, 124, 0.45);
+  outline-offset: -6px;
+  border-radius: 16px;
+  padding: 18px 22px;
+  color: #FFFFFF;
+}
+
+.bka-owner-value-quadrant-frame {
+  background: linear-gradient(180deg, #F5F1E8 0%, #EDE6D6 100%);
+  border: 2px solid #C5AE7C;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 10px 28px rgba(46, 17, 68, 0.08);
+}
+
+.bka-owner-plum-card {
+  background: linear-gradient(145deg, #2E1144 0%, #431B61 100%) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #A88E56 !important;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(46, 17, 68, 0.18);
+}
+
+.bka-owner-white-card {
+  background: #FFFFFF !important;
+  color: #2E1144 !important;
+  border: 1.5px solid #D6C7AA !important;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(46, 17, 68, 0.07);
+}
+
+.bka-owner-horizontal-strip-card {
+  background: #FFFFFF !important;
+  color: #2E1144 !important;
+  border: 1px solid #E5DEC9 !important;
+  border-right: 5px solid #A88E56 !important;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(46, 17, 68, 0.06);
+}
+
+/* Guarantee visible text, caret, and mobile keyboard focus for all form controls */
+input,
+textarea,
+select {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  touch-action: manipulation;
+}
+
+.bka-owner-theme input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+.bka-owner-theme textarea,
+.bka-owner-theme select,
+.bka-owner-auth-modal input:not([type="checkbox"]):not([type="radio"]),
+.bka-owner-auth-modal select {
+  background-color: #FFFFFF !important;
+  color: #2E1144 !important;
+  -webkit-text-fill-color: #2E1144 !important;
+  caret-color: #2E1144 !important;
+  border-color: #C9B794 !important;
+  pointer-events: auto !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  font-size: 16px !important;
+}
+
+.bka-owner-theme input::placeholder,
+.bka-owner-theme textarea::placeholder,
+.bka-owner-auth-modal input::placeholder {
+  color: #7A5C91 !important;
+  -webkit-text-fill-color: #7A5C91 !important;
+  opacity: 0.85;
+}
+
+
+
+

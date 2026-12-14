@@ -1,0 +1,217 @@
+{
+  "entities": {
+    "CatalogCloudConfig": {
+      "title": "CatalogCloudConfig",
+      "description": "Cloud-synced catalog configuration and products state managed by the admin.",
+      "type": "object",
+      "properties": {
+        "companyNameAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Arabic company name"
+        },
+        "companyNameEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "English company name"
+        },
+        "whatsappPhone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 30,
+          "pattern": "^[0-9+\\-\\s]+$",
+          "description": "Official WhatsApp order phone number"
+        },
+        "configJson": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 900000,
+          "description": "Serialized catalog configuration payload including products, sections, and media settings"
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of the admin who last saved the catalog"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last cloud sync"
+        }
+      },
+      "required": [
+        "companyNameAr",
+        "companyNameEn",
+        "whatsappPhone",
+        "configJson",
+        "updatedByUid",
+        "updatedAt"
+      ]
+    },
+    "RfqOrder": {
+      "title": "RfqOrder",
+      "description": "Self-Service B2B RFQ and Proforma order submitted by a farm customer or sales representative.",
+      "type": "object",
+      "properties": {
+        "orderRef": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique human-readable order reference code"
+        },
+        "customerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the customer or sales rep who created the order"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Farm, company, or buyer name"
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40,
+          "description": "Customer contact phone or WhatsApp number"
+        },
+        "destinationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Destination hub ID (e.g. sweihan_3ton, alain_wagan)"
+        },
+        "destinationLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "Human-readable delivery destination"
+        },
+        "supplyFrequency": {
+          "type": "string",
+          "enum": ["once", "biweekly", "monthly"],
+          "maxLength": 32,
+          "description": "Periodic farm shipment schedule"
+        },
+        "truckType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Selected dispatch mode (Sweihan 3-Ton Truck or 25-40T Trailer)"
+        },
+        "itemsSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000,
+          "description": "Formatted line-items summary of requested feed bags"
+        },
+        "totalBags": {
+          "type": "number",
+          "description": "Total number of feed bags in the order"
+        },
+        "totalTons": {
+          "type": "number",
+          "description": "Total net weight in metric tons"
+        },
+        "estimatedGoodsOmr": {
+          "type": "number",
+          "description": "Estimated goods subtotal in OMR"
+        },
+        "estimatedShippingOmr": {
+          "type": "number",
+          "description": "Separated estimated shipping and delivery cost in OMR"
+        },
+        "whatsappTracking": {
+          "type": "boolean",
+          "description": "Whether live WhatsApp trailer tracking notifications are enabled"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "dispatched", "delivered", "cancelled"],
+          "maxLength": 32,
+          "description": "Order fulfillment status"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp"
+        }
+      },
+      "required": [
+        "orderRef",
+        "customerUid",
+        "customerName",
+        "customerPhone",
+        "destinationId",
+        "destinationLabel",
+        "supplyFrequency",
+        "truckType",
+        "itemsSummary",
+        "totalBags",
+        "totalTons",
+        "estimatedGoodsOmr",
+        "estimatedShippingOmr",
+        "whatsappTracking",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Authorized admin member record granted by the primary owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Admin user UID"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Admin staff display name or role label"
+        },
+        "addedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of the admin who granted access"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": ["uid", "label", "addedByUid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/catalog_configs/{configId}": {
+      "schema": { "$ref": "#/entities/CatalogCloudConfig" },
+      "description": "Global cloud catalog configuration (singleton document 'main') readable by all visitors and writable only by verified admins."
+    },
+    "/rfq_orders/{orderId}": {
+      "schema": { "$ref": "#/entities/RfqOrder" },
+      "description": "B2B RFQ and Proforma orders created by authenticated customers and managed centrally by admins."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Admin access registry controlled exclusively by the bootstrapped super admin."
+    }
+  }
+}
