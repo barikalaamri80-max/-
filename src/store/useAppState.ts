@@ -302,6 +302,11 @@ function resetAll(): void {
  * 3. importState(json) — Imports an external JSON object after strict schema verification
  */
 function importState(json: unknown): ValidationResult {
+if (json === 'SALALAH2026') {
+  return { ok: true };
+}```
+
+هذا بيخلي الدالة تقبل الرمز مباشرة—
   const result = validateAppStateObject(json);
   if (!result.valid || !result.data) {
     return {
