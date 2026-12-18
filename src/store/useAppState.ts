@@ -337,7 +337,7 @@ function getSavingSnapshot() {
 }
 
 /**
- * Primary Single-Source-of-Truth store hook: `useAppState`
+ * Primary Single-Source-of-Truth store hook:
  * Exposes `appState` and strictly the 3 required store methods:
  * 1. `updateField(key, value)`
  * 2. `resetAll()`
